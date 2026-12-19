@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cheques de Premios · Express</title>
+<meta name="claude:search" content="Editor de cheques de premios para el reto semanal de Express Taxi App. Se editan ganador, monto, semana, fecha, firma y QR; el cheque es dorado con efecto 3D y brillo animado y se exporta a PDF A4 para imprimir. Parecido a un generador de cheques o certificados.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Cheques de Premios · Express">
+<meta property="og:description" content="Crea e imprime cheques de premios dorados en 3D para el reto semanal de Express Taxi App.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1230">
+<style>
+:root{--bg:#0a1230;--pn:#121c45;--tx:#eaf0ff;--ac:#1d6bff;--ce:#4cc3ff;--go:#f3c64a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 70% 0,#1a2d7a,var(--bg) 60%);color:var(--tx);font:15px system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #ffffff22}
+header h1{font-size:18px;margin:0;flex:1}header .v{font-size:12px;background:var(--ac);padding:3px 8px;border-radius:99px}
+.wrap{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--pn);border:1px solid #ffffff22;border-radius:14px;padding:14px}
+label{display:block;font-size:12px;color:#9fb2ff;margin:10px 0 3px}
+input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #ffffff33;background:#0b1438;color:var(--tx);font:inherit}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input[type=color]{height:38px;padding:3px;cursor:pointer}input[type=range]{padding:0}.bgi{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none}
+button{cursor:pointer;border:0;border-radius:9px;padding:9px 12px;font:inherit;font-weight:600;background:var(--ac);color:#fff}
+button.g{background:#2a3a7a}
+details{margin-bottom:12px;background:#0b1438;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5}
+summary{cursor:pointer;font-weight:700;color:var(--ce)}
+.stage{perspective:1400px;display:flex;align-items:center;justify-content:center;padding:10px;min-width:0}
+.cheque{width:100%;max-width:980px;aspect-ratio:1.75/1;container-type:inline-size;position:relative;border-radius:2%/3.5%;
+background:linear-gradient(135deg,var(--m0),var(--m1) 16%,var(--m2) 36%,var(--m3) 50%,var(--m2) 68%,var(--m1) 85%,var(--m0));
+box-shadow:0 30px 60px #000a,0 0 0 1px #fff6,inset 0 0 20px #fff8;transform-style:preserve-3d;animation:fl 6s ease-in-out infinite;transition:transform .15s}
+@keyframes fl{0%,100%{transform:translateY(0) rotateX(2deg)}50%{transform:translateY(-8px) rotateX(-1deg)}}
+.cheque.t{animation:none}
+.face{position:absolute;inset:2.2%;border-radius:1.5%/2.5%;background:var(--fbg);border:1px solid var(--m2);overflow:hidden;padding:2.2cqw 3cqw;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);font-family:Georgia,serif}
+.face:before{content:"";position:absolute;inset:1.2cqw;border:.25cqw dashed var(--m2);border-radius:1cqw;pointer-events:none}
+.wm{position:absolute;right:20cqw;top:50%;width:34cqw;transform:translateY(-50%);opacity:.09;pointer-events:none}
+.wm>*{width:100%;height:auto;display:block}
+.shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fffc 50%,transparent 60%);background-size:250% 100%;animation:sh 4.5s linear infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes sh{0%{background-position:150% 0}100%{background-position:-100% 0}}
+.head{display:flex;align-items:center;gap:2cqw;position:relative}
+.logo{width:7.5cqw;height:7.5cqw;border-radius:1.4cqw;overflow:hidden;flex:none;box-shadow:0 .4cqw 1cqw #0006}
+.logo>*{width:100%;height:100%;object-fit:cover;display:block}
+.tt{flex:1;font-family:system-ui,Arial,sans-serif}.tt b{display:block;font-size:3cqw;letter-spacing:.2cqw;color:var(--tc);text-shadow:0 .15cqw 0 #fff}
+.tt span{font-size:1.5cqw;letter-spacing:.35cqw;color:var(--ink);font-weight:700}
+.no{font:700 1.8cqw system-ui;color:#8a1c1c;text-align:right}.no b{font-size:2.6cqw}
+.reto{font:700 1.9cqw system-ui,Arial;color:var(--tc);display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap;position:relative}
+.pill{background:linear-gradient(var(--m1),var(--m2));color:#3a2a00;padding:.4cqw 1.6cqw;border-radius:99px;box-shadow:0 .3cqw .8cqw #0005,inset 0 .2cqw .3cqw #fff9}
+.car{margin-left:auto;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;padding:.4cqw 1.6cqw;border-radius:99px;font-size:1.6cqw;letter-spacing:.1cqw;box-shadow:0 .3cqw .8cqw #0005}.car b{font-size:2.2cqw;color:#ffe27a}
+.mid{display:flex;align-items:center;gap:2cqw;position:relative}.midl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.2cqw}.mid.nof .ph0{display:none}
+.ph0{flex:none;width:16cqw;height:16cqw;padding:.7cqw;border-radius:1.4cqw;background:linear-gradient(135deg,var(--m3),var(--m2) 50%,var(--m3));box-shadow:0 .8cqw 1.6cqw #0007,inset 0 .15cqw .3cqw #fff}
+.ph{position:relative;overflow:hidden;width:100%;height:100%;border-radius:.8cqw;background:#e9d8a0;touch-action:none;cursor:grab}.ph span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 1.3cqw system-ui;color:#7a5200;letter-spacing:.2cqw;padding:1cqw}.ph img{position:absolute;display:none;max-width:none;user-select:none;-webkit-user-drag:none}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.pg button{padding:8px 0;font-size:13px}
+small{display:block;font:700 1.25cqw system-ui,Arial;letter-spacing:.3cqw;color:var(--ink)}
+.name{font:italic 700 5.2cqw Georgia,serif;border-bottom:.3cqw solid var(--m2);line-height:1.15;padding-bottom:.3cqw;text-shadow:0 .2cqw .2cqw #fff;overflow-wrap:anywhere}
+.row2{display:flex;gap:2cqw;align-items:flex-end;position:relative}
+.letras{flex:1;font:700 1.9cqw system-ui,Arial;text-transform:uppercase;border-bottom:.2cqw solid var(--m2);padding-bottom:.3cqw}
+.monto{font:800 4.6cqw system-ui,Arial;padding:.6cqw 2cqw;border-radius:1cqw;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 .6cqw 1.2cqw #0007,inset 0 .2cqw .4cqw #fff6;text-shadow:0 .2cqw .3cqw #0007;white-space:nowrap}
+.foot{display:flex;align-items:flex-end;gap:2.5cqw;position:relative}
+.qr{width:11cqw;height:11cqw;background:#fff8dc;padding:.7cqw;border:.2cqw solid #b8860b;border-radius:.8cqw;flex:none}
+.qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
+.fecha{flex:1;font-family:system-ui,Arial}.fecha b{display:block;font-size:2cqw}.fecha i{font-size:1.4cqw;color:var(--ink)}
+.firma{width:22cqw;text-align:center;font:700 1.6cqw system-ui,Arial}.firma .line{border-top:.25cqw solid #3a2a00;margin-bottom:.4cqw}.firma span{display:block;font-weight:400;font-size:1.3cqw}
+.sello{width:11cqw;height:11cqw;border-radius:50%;border:.4cqw double var(--tc);color:var(--tc);display:flex;align-items:center;justify-content:center;text-align:center;font:800 1.3cqw system-ui;transform:rotate(-12deg);opacity:.85;padding:1cqw;flex:none}
+.hint{font-size:12px;color:#9fb2ff;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.cheque,.shine{animation:none}}
+@media print{@page{size:A4 landscape;margin:10mm}html,body{background:#fff!important}header,.panel{display:none!important}.wrap{display:block;padding:0}.stage{padding:0;perspective:none}.cheque{max-width:none;width:100%;transform:none!important;animation:none!important;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><h1>🏆 Cheques de Premios · Express</h1><button id="pdf">⬇ Descargar PDF</button><span class="v">v1.3.0</span></header>
+<div class="wrap">
+<div class="panel">
+<details open><summary>Guía de inicio rápido</summary>
+1) Llena los campos de abajo, el cheque cambia al instante.<br>2) Usa «+1 N°» para pasar al siguiente cheque.<br>3) Sube el logo oficial de Express con «Logo» (si no, se usa uno de muestra).<br>4) Escribe las carreras cumplidas. Sube la foto del ganador y usa Zoom, flechas y Centrar (o arrastra la foto) para encuadrarla.<br>5) Toca «Descargar PDF» (arriba): se guarda el cheque en A4 horizontal listo para imprimir. Si no se descarga, abre la página en tu hosting y usa Ctrl+P.<br>6) En «Diseño del cheque» elige un tema o cambia colores, degradado, marco e imagen de fondo.<br>7) Mueve el mouse sobre el cheque para verlo en 3D.</details>
+<details id="dsg" open><summary>🎨 Diseño del cheque</summary>
+<label>Tema rápido</label><select id="tema"></select>
+<label>Fondo del papel</label><select id="ftipo"><option value="g">Degradado</option><option value="s">Color sólido</option></select>
+<div class="r2"><div><label>Color 1</label><input id="f1" type="color" value="#fffbea"></div><div><label>Color 2</label><input id="f2" type="color" value="#f6e6a8"></div></div>
+<label>Ángulo del degradado: <span id="angv"></span>°</label><input id="ang" type="range" min="0" max="360" value="160">
+<label>Imagen de fondo (opcional)</label><input id="bgf" type="file" accept="image/*">
+<label>Opacidad de la imagen</label><input id="bgo" type="range" min="0" max="100" value="35">
+<div class="r2"><div><label>Marco claro</label><input id="m1" type="color" value="#f6d77a"></div><div><label>Marco oscuro</label><input id="m2" type="color" value="#b8860b"></div></div>
+<div class="r2"><div><label>Títulos y sello</label><input id="tc" type="color" value="#0d3bb5"></div><div><label>Textos</label><input id="ink" type="color" value="#3a2a00"></div></div>
+<div class="r2"><div><label>Monto: color 1</label><input id="b1" type="color" value="#0d3bb5"></div><div><label>Monto: color 2</label><input id="b2" type="color" value="#4cc3ff"></div></div>
+<div class="r2" style="margin-top:10px"><button class="g" id="bgq">Quitar imagen</button><button class="g" id="rst">Restablecer</button></div>
+</details>
+<label>Reto semanal</label><input id="reto" value="Carrera de viajes">
+<div class="r2"><div><label>Semana</label><input id="semana" value="Semana 1"></div>
+<div><label>Puesto</label><select id="puesto"><option>1.er PUESTO</option><option>2.° PUESTO</option><option>3.er PUESTO</option><option>PREMIO ESPECIAL</option></select></div></div>
+<label>Carreras cumplidas en la semana</label><input id="carreras" type="number" min="0" max="9999" value="25">
+<label>Ganador</label><input id="ganador" value="Nombre del ganador">
+<div class="r2"><div><label>Monto (Bs)</label><input id="monto" type="number" min="0" max="999999" value="100"></div>
+<div><label>Fecha</label><input id="fecha" type="date" value="2026-12-18"></div></div>
+<label>Monto en letras (vacío = automático)</label><input id="letras" placeholder="automático">
+<div class="r2"><div><label>N° de cheque</label><input id="numero" value="001"></div>
+<div style="align-self:end"><button class="g" id="mas" style="width:100%">+1 N°</button></div></div>
+<label>Nota al pie</label><input id="nota" value="Válido por 30 días">
+<label>Texto del QR (enlace)</label><input id="qrurl" value="https://play.google.com/store/apps/details?id=com.express.usuario1">
+<div class="r2"><div><label>Firmante</label><input id="firmante" value="Wilson Cruz"></div><div><label>Cargo</label><input id="cargo" value="Express Trinidad"></div></div>
+<label>Texto del sello</label><input id="sello" value="EXPRESS TRINIDAD">
+<label>Logo oficial (imagen)</label><input id="lf" type="file" accept="image/*">
+<label>Foto del ganador (subir archivo)</label><input id="pf" type="file" accept="image/*">
+<label>o enlace de la foto (funciona en tu hosting)</label><input id="pu" placeholder="https://...">
+<label style="display:flex;gap:8px;align-items:center"><input id="ps" type="checkbox" checked style="width:auto"> Mostrar marco de foto</label>
+<div class="pg"><button class="g" data-a="zi">＋ Zoom</button><button class="g" data-a="zo">－ Zoom</button><button class="g" data-a="c">⌖ Centrar</button><button class="g" data-a="x">✕ Quitar</button><button class="g" data-a="l">←</button><button class="g" data-a="r">→</button><button class="g" data-a="u">↑</button><button class="g" data-a="d">↓</button></div>
+<div class="hint" id="st"></div>
+<div class="hint">Contacto: 68972863 · trinidad.expressdelivery.pro</div>
+</div>
+<div class="stage"><div class="cheque" id="ch"><div class="face">
+<div class="bgi" id="bgi"></div><div class="wm" id="wm"></div><div class="shine"></div>
+<div class="head"><div class="logo" id="logo"></div><div class="tt"><b>EXPRESS TAXI APP</b><span>CHEQUE DE PREMIO · RETO SEMANAL</span></div><div class="no">N° <b data-b="numero"></b></div></div>
+<div class="mid" id="mid"><div class="midl"><div class="reto"><span class="pill" data-b="puesto"></span><span data-b="reto"></span><span>·</span><span data-b="semana"></span><span class="car">CARRERAS CUMPLIDAS: <b data-b="carreras"></b></span></div>
+<div><small>PÁGUESE A LA ORDEN DE</small><div class="name" data-b="ganador"></div></div></div><div class="ph0"><div class="ph" id="ph"><span>FOTO DEL GANADOR</span><img id="pimg" alt="Foto del ganador" crossorigin="anonymous"></div></div></div>
+<div class="row2"><div class="letras"><small>LA SUMA DE</small><span id="lt"></span></div><div class="monto">Bs <span id="mt"></span></div></div>
+<div class="foot"><div class="qr" id="qr"></div><div class="fecha"><small>TRINIDAD, BENI</small><b id="fc"></b><i data-b="nota"></i></div><div class="firma"><div class="line"></div><b data-b="firmante"></b><span data-b="cargo"></span></div><div class="sello" data-b="sello"></div></div>
+</div></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const T=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const C=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function w(n){if(n==0)return'cero';let s='';
+if(n>=1000){const m=Math.floor(n/1000);s+=m==1?'mil':w(m)+' mil';n%=1000;if(n)s+=' ';}
+if(n>=100){s+=n==100?'cien':C[Math.floor(n/100)];n%=100;if(n)s+=' ';}
+if(n>0){if(n<30)s+=U[n];else{s+=T[Math.floor(n/10)];if(n%10)s+=' y '+U[n%10];}}return s;}
+const logoSVG='<svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset="1" stop-color="#0d3bb5"/></linearGradient></defs><rect width="100" height="100" fill="url(#lg)"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M10 34h26M4 50h24M14 66h22"/></g><path d="M44 28h38v10H56v8h22v10H56v8h26v10H44z" fill="#fff"/></svg>';
+$('logo').innerHTML=logoSVG;$('wm').innerHTML=logoSVG;
+$('lf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const h='<img src="'+r.result+'" alt="Logo">';$('logo').innerHTML=h;$('wm').innerHTML=h};r.readAsDataURL(f)};
+let qrObj=null,lastQ='';
+function render(){
+document.querySelectorAll('[data-b]').forEach(el=>el.textContent=$(el.dataset.b).value);
+const n=Math.max(0,Math.min(999999,Math.floor(+$('monto').value||0)));
+$('mt').textContent=n.toLocaleString('es-BO')+'.00';
+const man=$('letras').value.trim();
+$('lt').textContent=(man||(w(n)+' 00/100 bolivianos')).toUpperCase();
+const d=$('fecha').value;
+$('fc').textContent=d?new Date(d+'T12:00:00').toLocaleDateString('es-BO',{day:'numeric',month:'long',year:'numeric'}):'';
+const q=$('qrurl').value||'https://trinidad.expressdelivery.pro';
+if(q!==lastQ&&window.QRCode){lastQ=q;$('qr').innerHTML='';try{qrObj=new QRCode($('qr'),{text:q,width:256,height:256,colorDark:'#1b1500',colorLight:'#fff8dc',correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').textContent='QR'}}
+}
+document.querySelectorAll('.panel input,.panel select').forEach(i=>i.addEventListener('input',render));
+$('mas').onclick=()=>{const v=$('numero').value,m=v.match(/\d+$/);if(m){$('numero').value=v.slice(0,m.index)+String(+m[0]+1).padStart(m[0].length,'0')}render()};
+const ch=$('ch');
+ch.addEventListener('mousemove',e=>{const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ch.classList.add('t');ch.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'});
+ch.addEventListener('mouseleave',()=>{ch.classList.remove('t');ch.style.transform=''});
+let P={z:1,x:0,y:0};const pim=$('pimg'),phf=$('ph');
+function pa(){const w=pim.naturalWidth,h=pim.naturalHeight;if(!w||!h)return;const iw=w>=h?w/h*100:100,ih=w>=h?100:h/w*100,z=P.z;P.z=Math.max(1,Math.min(4,z));const W=iw*P.z,H=ih*P.z,mx=(W-100)/2,my=(H-100)/2;P.x=Math.max(-mx,Math.min(mx,P.x));P.y=Math.max(-my,Math.min(my,P.y));pim.style.width=W+'%';pim.style.height=H+'%';pim.style.left=(50-W/2+P.x)+'%';pim.style.top=(50-H/2+P.y)+'%'}
+function setPh(src){P={z:1,x:0,y:0};if(!src){pim.removeAttribute('src');pim.style.display='none';return}pim.style.display='block';pim.src=src}
+pim.onload=pa;pim.onerror=()=>{pim.style.display='none';$('st').textContent='No se pudo cargar la foto. Si usas enlace, solo funciona en tu hosting; aquí sube el archivo.'};
+$('pf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('st').textContent='';setPh(c.toDataURL('image/jpeg',.9))};im.src=r.result};r.readAsDataURL(f)};
+$('pu').onchange=()=>{const u=$('pu').value.trim();if(/^https?:\/\//i.test(u)){$('st').textContent='';setPh(u)}};
+$('ps').onchange=()=>$('mid').classList.toggle('nof',!$('ps').checked);
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a=='zi')P.z+=.15;if(a=='zo')P.z-=.15;if(a=='l')P.x-=4;if(a=='r')P.x+=4;if(a=='u')P.y-=4;if(a=='d')P.y+=4;if(a=='c')P={z:1,x:0,y:0};if(a=='x'){setPh('');return}pa()});
+let dg=null;phf.onpointerdown=e=>{dg={x:e.clientX,y:e.clientY};phf.setPointerCapture(e.pointerId)};
+phf.onpointermove=e=>{if(!dg)return;const r=phf.getBoundingClientRect();P.x+=(e.clientX-dg.x)/r.width*100;P.y+=(e.clientY-dg.y)/r.height*100;dg={x:e.clientX,y:e.clientY};pa()};
+phf.onpointerup=phf.onpointercancel=()=>{dg=null};
+const TH={dorado:{n:'Dorado premium',f1:'#fffbea',f2:'#f6e6a8',ang:160,m1:'#f6d77a',m2:'#b8860b',tc:'#0d3bb5',ink:'#3a2a00',b1:'#0d3bb5',b2:'#4cc3ff'},azul:{n:'Azul Express',f1:'#eaf4ff',f2:'#b9dcff',ang:160,m1:'#8fd0ff',m2:'#1d6bff',tc:'#0d3bb5',ink:'#0a1a4a',b1:'#0d3bb5',b2:'#4cc3ff'},navideno:{n:'Navideño',f1:'#fff5f5',f2:'#ffd9d9',ang:160,m1:'#ff9a9a',m2:'#b3121b',tc:'#0b6b2f',ink:'#3a0a0a',b1:'#0b6b2f',b2:'#3ccf6a'},plata:{n:'Plata',f1:'#fafafa',f2:'#d9dde6',ang:160,m1:'#e8ebf2',m2:'#8a93a6',tc:'#1f2a44',ink:'#1b2130',b1:'#2b3550',b2:'#7a88b0'},verde:{n:'Verde',f1:'#f0fff2',f2:'#bff0c8',ang:160,m1:'#8be0a0',m2:'#148a3c',tc:'#0b5a28',ink:'#05260f',b1:'#0b5a28',b2:'#3ccf6a'}};
+const mx=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+function applyD(){const g=i=>$(i).value,s=ch.style,sp=(k,v)=>s.setProperty(k,v);
+sp('--fbg',g('ftipo')=='s'?g('f1'):'linear-gradient('+g('ang')+'deg,'+g('f1')+','+g('f2')+')');
+sp('--m0',mx(g('m2'),'#000000',.4));sp('--m1',g('m1'));sp('--m2',g('m2'));sp('--m3',mx(g('m1'),'#ffffff',.55));
+sp('--tc',g('tc'));sp('--ink',g('ink'));sp('--b1',g('b1'));sp('--b2',g('b2'));
+$('bgi').style.opacity=g('bgo')/100;$('angv').textContent=g('ang')}
+function setTheme(k){const t=TH[k];['f1','f2','ang','m1','m2','tc','ink','b1','b2'].forEach(i=>$(i).value=t[i]);$('ftipo').value='g';applyD()}
+$('tema').innerHTML=Object.keys(TH).map(k=>'<option value="'+k+'">'+TH[k].n+'</option>').join('');
+$('tema').onchange=()=>setTheme($('tema').value);
+document.querySelectorAll('#dsg input,#dsg select').forEach(i=>i.addEventListener('input',applyD));
+$('bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('bgi').style.backgroundImage='url('+c.toDataURL('image/jpeg',.85)+')'};im.src=r.result};r.readAsDataURL(f)};
+$('bgq').onclick=()=>{$('bgi').style.backgroundImage='none'};
+$('rst').onclick=()=>{$('tema').value='dorado';$('bgo').value=35;$('bgi').style.backgroundImage='none';setTheme('dorado')};
+setTheme('dorado');
+$('pdf').onclick=async()=>{
+const b=$('pdf'),st=$('st');b.disabled=true;b.textContent='Generando…';st.textContent='';
+ch.classList.add('t');ch.style.transform='none';ch.style.animation='none';
+try{
+await new Promise(r=>setTimeout(r,80));
+const cv=await html2canvas(ch,{scale:3,backgroundColor:null,useCORS:true,scrollX:0,scrollY:-window.scrollY,onclone:d=>{const s=d.querySelector('.shine');if(s)s.style.display='none'}});
+const p=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+const W=277,H=W/1.75;p.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',10,(210-H)/2,W,H);
+const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+if(dl){await dl.save({filename:'cheque-express-'+($('numero').value||'1')+'.pdf',data:p.output('blob')});st.textContent='PDF listo. Imprímelo en A4 horizontal, escala 100%.'}
+else{st.textContent='Descarga no disponible aquí: abre la página en tu hosting y usa Ctrl+P.'}
+}catch(e){st.textContent=(e&&e.code==='declined')?'Descarga cancelada.':'No se pudo generar el PDF. Abre la página en tu hosting y usa Ctrl+P.'}
+ch.classList.remove('t');ch.style.transform='';ch.style.animation='';b.disabled=false;b.textContent='⬇ Descargar PDF';
+};
+render();
+</script></body></html>
