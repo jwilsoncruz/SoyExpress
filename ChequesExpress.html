@@ -15,7 +15,7 @@ body{margin:0;background:radial-gradient(circle at 70% 0,#1a2d7a,var(--bg) 60%);
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #ffffff22}
 header h1{font-size:18px;margin:0;flex:1}header .v{font-size:12px;background:var(--ac);padding:3px 8px;border-radius:99px}
 .wrap{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.stage{order:-1;position:sticky;top:0;z-index:5;background:#0a1230ee;backdrop-filter:blur(6px);padding:6px;border-radius:0 0 12px 12px;box-shadow:0 8px 20px #0008}.wrap .cheque{max-width:min(100%,calc(28vh*1.75))}}
 .panel{background:var(--pn);border:1px solid #ffffff22;border-radius:14px;padding:14px}
 label{display:block;font-size:12px;color:#9fb2ff;margin:10px 0 3px}
 input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #ffffff33;background:#0b1438;color:var(--tx);font:inherit}
@@ -25,6 +25,7 @@ button.g{background:#2a3a7a}
 details{margin-bottom:12px;background:#0b1438;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5}
 summary{cursor:pointer;font-weight:700;color:var(--ce)}
 .stage{perspective:1400px;display:flex;align-items:center;justify-content:center;padding:10px;min-width:0}
+@media(min-width:861px){.stage{position:sticky;top:12px;align-self:start}.wrap .cheque{max-width:min(980px,calc((100vh - 50px)*1.75))}}
 .cheque{width:100%;max-width:980px;aspect-ratio:1.75/1;container-type:inline-size;position:relative;border-radius:2%/3.5%;
 background:linear-gradient(135deg,var(--m0),var(--m1) 16%,var(--m2) 36%,var(--m3) 50%,var(--m2) 68%,var(--m1) 85%,var(--m0));
 box-shadow:0 30px 60px #000a,0 0 0 1px #fff6,inset 0 0 20px #fff8;transform-style:preserve-3d;animation:fl 6s ease-in-out infinite;transition:transform .15s}
@@ -59,7 +60,7 @@ small{display:block;font:700 1.25cqw system-ui,Arial;letter-spacing:.3cqw;color:
 .qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
 .fecha{flex:1;font-family:system-ui,Arial}.fecha b{display:block;font-size:2cqw}.fecha i{font-size:1.4cqw;color:var(--ink)}
 .firma{width:22cqw;text-align:center;font:700 1.6cqw system-ui,Arial}.firma .line{border-top:.25cqw solid #3a2a00;margin-bottom:.4cqw}.firma span{display:block;font-weight:400;font-size:1.3cqw}
-.sello{width:11cqw;height:11cqw;border-radius:50%;border:.4cqw double var(--tc);color:var(--tc);display:flex;align-items:center;justify-content:center;text-align:center;font:800 1.3cqw system-ui;transform:rotate(-12deg);opacity:.85;padding:1cqw;flex:none}
+.sello{width:12cqw;height:12cqw;margin:-1cqw 0;transform:rotate(-14deg);opacity:.88;mix-blend-mode:multiply;flex:none}.sello svg{width:100%;height:100%;display:block}
 .hint{font-size:12px;color:#9fb2ff;margin-top:8px}
 .sbar{display:none}.sbar button{padding:7px 10px;font-size:13px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}.tb{background:#2a3a7a;min-width:42px}.tb.on{background:#f3c64a;color:#3a2a00}
@@ -72,6 +73,7 @@ small{display:block;font:700 1.25cqw system-ui,Arial;letter-spacing:.3cqw;color:
 @keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
 body.solo:not(.bl){background:radial-gradient(circle at 50% 40%,#2b4cc0,#0a1230 70%)}
 body.solo:before{content:"";position:fixed;inset:-60%;background:repeating-conic-gradient(from 0deg,#ffffff12 0 8deg,transparent 8deg 22deg);animation:spin 50s linear infinite;pointer-events:none;z-index:0}body.solo.bl:before{display:none}body.solo .stage{position:relative;z-index:1}body.solo .cheque{box-shadow:0 0 80px 10px #f3c64a88,0 30px 60px #000a}
+body.solo .sbar{transition:opacity .4s}body.solo.idle .sbar{opacity:0;pointer-events:none}body.solo.idle{cursor:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes flipIn{0%{opacity:0;transform:rotateY(-90deg) scale(.8)}100%{opacity:1;transform:none}}
 body.solo header,body.solo .panel{display:none}body.solo .wrap{display:block;padding:0}body.solo .stage{min-height:100vh;padding:2vh 2vw}body.solo .cheque{max-width:min(96vw,calc(94vh*1.75))}
@@ -80,11 +82,11 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 @media(prefers-reduced-motion:reduce){.cheque,.shine{animation:none}}
 @media print{@page{size:A4 landscape;margin:10mm}.sbar,#toast,#cf,.gan,.spks{display:none!important}html,body{background:#fff!important}header,.panel{display:none!important}.wrap{display:block;padding:0}.stage{padding:0;perspective:none}.cheque{max-width:none;width:100%;transform:none!important;animation:none!important;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1>🏆 Cheques de Premios · Express</h1><button class="g" id="presb">▶ Presentación</button><button class="g" id="solob">🖼 Solo cheque</button><button id="pdf">⬇ Descargar PDF</button><span class="v">v1.6.0</span></header>
+<header><h1>🏆 Cheques de Premios · Express</h1><button class="g" id="presb">▶ Presentación</button><button class="g" id="solob">🖼 Solo cheque</button><button id="pdf">⬇ Descargar PDF</button><span class="v">v1.7.1</span></header>
 <div class="wrap">
 <div class="panel">
 <details open><summary>Guía de inicio rápido</summary>
-1) Llena los campos de abajo, el cheque cambia al instante.<br>2) Usa «+1 N°» para pasar al siguiente cheque.<br>3) Sube el logo oficial de Express con «Logo» (si no, se usa uno de muestra).<br>4) Escribe las carreras cumplidas. Sube la foto del ganador y usa Zoom, flechas y Centrar (o arrastra la foto) para encuadrarla.<br>5) Toca «Descargar PDF» (arriba): se guarda el cheque en A4 horizontal listo para imprimir. Si no se descarga, abre la página en tu hosting y usa Ctrl+P.<br>6) En «Diseño del cheque» elige un tema o cambia colores, degradado, marco e imagen de fondo.<br>7) Mueve el mouse sobre el cheque para verlo en 3D.<br>8) «Solo cheque» muestra una pantalla con solo el cheque (Esc para salir): ideal para proyectar o capturar.<br>9) Usa las pestañas 1, 2, 3 (y ＋) para tener varios cheques. «▶ Presentación» los muestra uno tras otro en pantalla completa, con los segundos que elijas.<br>10) En «Efectos de ganador» activas confeti, destellos, banner y sonido; «Probar efecto» los muestra al instante.</details>
+1) Llena los campos de abajo, el cheque cambia al instante.<br>2) Usa «+1 N°» para pasar al siguiente cheque.<br>3) Sube el logo oficial de Express con «Logo» (si no, se usa uno de muestra).<br>4) Escribe las carreras cumplidas. Sube la foto del ganador y usa Zoom, flechas y Centrar (o arrastra la foto) para encuadrarla.<br>5) Toca «Descargar PDF» (arriba): se guarda el cheque en A4 horizontal listo para imprimir. Si no se descarga, abre la página en tu hosting y usa Ctrl+P.<br>6) En «Diseño del cheque» elige un tema o cambia colores, degradado, marco e imagen de fondo.<br>7) Mueve el mouse sobre el cheque para verlo en 3D.<br>8) «Solo cheque» muestra una pantalla con solo el cheque (Esc para salir): ideal para proyectar o capturar.<br>9) Usa las pestañas 1, 2, 3 (y ＋) para tener varios cheques. «▶ Presentación» los muestra uno tras otro en pantalla completa, con los segundos que elijas.<br>10) En «Efectos de ganador» activas confeti, destellos, banner y sonido; «Probar efecto» los muestra al instante.<br>11) En pantalla completa los botones se ocultan solos: mueve el mouse o toca la pantalla para verlos. Teclas: ← → cambian de cheque, barra espaciadora pausa, Esc sale.</details>
 <div id="chs" style="margin-bottom:12px"><label>Cheques (elige uno para editarlo)</label><div id="tabs" class="tabs"></div><div class="r2" style="margin-top:8px"><button class="g" id="del">🗑 Eliminar este</button><input id="seg" type="number" min="2" max="60" value="8" title="Segundos por cheque"></div><div class="hint">＋ duplica el cheque actual. Campo de la derecha: segundos por cheque en la presentación. Se guarda en este navegador.</div></div>
 <details id="fxd" open><summary>✨ Efectos de ganador</summary>
 <label class="ck"><input id="fx1" type="checkbox" checked> Confeti</label>
@@ -118,7 +120,7 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 <label>Nota al pie</label><input id="nota" value="Válido por 30 días">
 <label>Texto del QR (enlace)</label><input id="qrurl" value="https://play.google.com/store/apps/details?id=com.express.usuario1">
 <div class="r2"><div><label>Firmante</label><input id="firmante" value="Wilson Cruz"></div><div><label>Cargo</label><input id="cargo" value="Express Trinidad"></div></div>
-<label>Texto del sello</label><input id="sello" value="EXPRESS TRINIDAD">
+<label>Sello: texto del arco superior</label><input id="sello" value="EXPRESS TRINIDAD"><label>Sello: palabra central</label><input id="sello2" value="PAGADO">
 <label>Logo oficial (imagen)</label><input id="lf" type="file" accept="image/*">
 <label>Foto del ganador (subir archivo)</label><input id="pf" type="file" accept="image/*">
 <label>o enlace de la foto (funciona en tu hosting)</label><input id="pu" placeholder="https://...">
@@ -133,7 +135,7 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 <div class="mid" id="mid"><div class="midl"><div class="reto"><span class="pill" data-b="puesto"></span><span data-b="reto"></span><span>·</span><span data-b="semana"></span><span class="car">CARRERAS CUMPLIDAS: <b data-b="carreras"></b></span></div>
 <div><small>PÁGUESE A LA ORDEN DE</small><div class="name" data-b="ganador"></div></div></div><div class="ph0"><div class="ph" id="ph"><span>FOTO DEL GANADOR</span><img id="pimg" alt="Foto del ganador" crossorigin="anonymous"></div></div></div>
 <div class="row2"><div class="letras"><small>LA SUMA DE</small><span id="lt"></span></div><div class="monto">Bs <span id="mt"></span></div></div>
-<div class="foot"><div class="qr" id="qr"></div><div class="fecha"><small>TRINIDAD, BENI</small><b id="fc"></b><i data-b="nota"></i></div><div class="firma"><div class="line"></div><b data-b="firmante"></b><span data-b="cargo"></span></div><div class="sello" data-b="sello"></div></div>
+<div class="foot"><div class="qr" id="qr"></div><div class="fecha"><small>TRINIDAD, BENI</small><b id="fc"></b><i data-b="nota"></i></div><div class="firma"><div class="line"></div><b data-b="firmante"></b><span data-b="cargo"></span></div><div class="sello" id="selloBox"></div></div>
 </div></div></div></div>
 <div class="sbar"><button class="g" id="sx">✕ Salir</button><button class="g" id="sprev">◀</button><button class="g" id="sp2">⏯ Rotar</button><button class="g" id="snext">▶</button><span id="cnt" style="align-self:center;font-size:13px;color:#fff;background:#000a;padding:4px 8px;border-radius:8px"></span><button class="g" id="sb">Fondo claro/oscuro</button><button id="sp">⬇ PDF</button></div><canvas id="cf"></canvas><div class="gan" id="gan"></div><div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -155,7 +157,7 @@ let qrObj=null,lastQ='';
 function render(){
 document.querySelectorAll('[data-b]').forEach(el=>el.textContent=$(el.dataset.b).value);
 const n=Math.max(0,Math.min(999999,Math.floor(+$('monto').value||0)));
-$('mt').textContent=n.toLocaleString('es-BO')+'.00';
+drawSello();$('mt').textContent=n.toLocaleString('es-BO')+'.00';
 const man=$('letras').value.trim();
 $('lt').textContent=(man||(w(n)+' 00/100 bolivianos')).toUpperCase();
 const d=$('fecha').value;
@@ -185,7 +187,7 @@ function applyD(){const g=i=>$(i).value,s=ch.style,sp=(k,v)=>s.setProperty(k,v);
 sp('--fbg',g('ftipo')=='s'?g('f1'):'linear-gradient('+g('ang')+'deg,'+g('f1')+','+g('f2')+')');
 sp('--m0',mx(g('m2'),'#000000',.4));sp('--m1',g('m1'));sp('--m2',g('m2'));sp('--m3',mx(g('m1'),'#ffffff',.55));
 sp('--tc',g('tc'));sp('--ink',g('ink'));sp('--b1',g('b1'));sp('--b2',g('b2'));
-$('bgi').style.opacity=g('bgo')/100;$('angv').textContent=g('ang')}
+$('bgi').style.opacity=g('bgo')/100;$('angv').textContent=g('ang');drawSello()}
 function setTheme(k){const t=TH[k];['f1','f2','ang','m1','m2','tc','ink','b1','b2'].forEach(i=>$(i).value=t[i]);$('ftipo').value='g';applyD()}
 $('tema').innerHTML=Object.keys(TH).map(k=>'<option value="'+k+'">'+TH[k].n+'</option>').join('');
 $('tema').onchange=()=>setTheme($('tema').value);
@@ -195,11 +197,11 @@ $('bgq').onclick=()=>{$('bgi').style.backgroundImage='none'};
 $('rst').onclick=()=>{$('tema').value='dorado';$('bgo').value=35;$('bgi').style.backgroundImage='none';setTheme('dorado')};
 setTheme('dorado');
 const toast=$('toast');function msg(t){$('st').textContent=t;toast.textContent=t;toast.style.display=t?'block':'none';clearTimeout(msg.t);msg.t=setTimeout(()=>{toast.style.display='none'},7000)}
-function solo(on){document.body.classList.toggle('solo',on);if(!on)stopRot();if(on){const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{})}else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}window.scrollTo(0,0)}
+function solo(on){document.body.classList.toggle('solo',on);if(!on)stopRot();if(on){wake();msg('Mueve el mouse o toca la pantalla para ver los controles · Esc para salir')}else document.body.classList.remove('idle');if(on){const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{})}else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}window.scrollTo(0,0)}
 $('solob').onclick=()=>solo(true);$('sx').onclick=()=>solo(false);$('sb').onclick=()=>document.body.classList.toggle('bl');$('sp').onclick=()=>$('pdf').click();
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('solo'))solo(false)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('solo'))solo(false)});
-const FIELDS=['reto','semana','puesto','ganador','carreras','monto','fecha','letras','numero','nota','qrurl','firmante','cargo','sello'];
+const FIELDS=['reto','semana','puesto','ganador','carreras','monto','fecha','letras','numero','nota','qrurl','firmante','cargo','sello','sello2'];
 function getData(){const o={};FIELDS.forEach(f=>o[f]=$(f).value);o.ph=pim.getAttribute('src')||'';o.P={z:P.z,x:P.x,y:P.y};return o}
 function setData(o){FIELDS.forEach(f=>{if(o[f]!==undefined)$(f).value=o[f]});setPh(o.ph||'');P=Object.assign({z:1,x:0,y:0},o.P);pa()}
 let CH=[],cur=0,rt=null,paused=false,svt;
@@ -236,6 +238,18 @@ if($('fx4').checked)fan()}
 $('spks').innerHTML=Array.from({length:14},()=>'<span style="left:'+(Math.random()*96|0)+'%;top:'+(Math.random()*90|0)+'%;font-size:'+(1.6+Math.random()*2.4).toFixed(1)+'cqw;animation-delay:'+(Math.random()*2.4).toFixed(1)+'s">\u2726</span>').join('');
 $('fx2').onchange=()=>{$('spks').style.display=$('fx2').checked?'block':'none'};
 $('fxt').onclick=fiesta;
+let idt;function wake(){const b=document.body;b.classList.remove('idle');clearTimeout(idt);if(b.classList.contains('solo'))idt=setTimeout(()=>b.classList.add('idle'),2500)}
+['mousemove','pointerdown','touchstart','keydown'].forEach(e=>document.addEventListener(e,wake));
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('solo'))return;if(e.key=='ArrowRight')$('snext').click();else if(e.key=='ArrowLeft')$('sprev').click();else if(e.key==' '){e.preventDefault();$('sp2').click()}});
+function drawSello(){const c=$('tc').value,esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])),t=($('sello').value||'').toUpperCase(),m=($('sello2').value||'').toUpperCase(),n='N\u00b0 '+$('numero').value,ft=Math.max(9,Math.min(17,Math.floor(216/(Math.max(t.length,6)*.78)))),fm=Math.min(26,Math.floor(160/Math.max(m.length,5)*.95));
+const T=' stroke="none" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle"';
+$('selloBox').innerHTML='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><filter id="rg" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter><path id="ta" d="M38,100A62,62 0 0 1 162,100"/><path id="tb" d="M24,100A76,76 0 0 0 176,100"/></defs><g filter="url(#rg)" fill="'+c+'" stroke="'+c+'"><circle cx="100" cy="100" r="93" fill="none" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke-width="1.4"/><circle cx="100" cy="100" r="56" fill="none" stroke-width="2.4"/>'
++'<text'+T+' font-size="'+ft+'" letter-spacing="1.5"><textPath href="#ta" startOffset="50%">'+esc(t)+'</textPath></text>'
++'<text'+T+' font-size="14" letter-spacing="2.5"><textPath href="#tb" startOffset="50%">TRINIDAD \u00b7 BENI</textPath></text>'
++'<text'+T+' font-size="15"><tspan x="26" y="105">\u2605</tspan><tspan x="174" y="105">\u2605</tspan></text>'
++'<text'+T+' font-size="13" x="100" y="80" letter-spacing="3">\u2605\u2605\u2605</text>'
++'<text'+T+' font-weight="900" font-size="'+fm+'" x="100" y="109">'+esc(m)+'</text><line x1="68" y1="116" x2="132" y2="116" stroke-width="1.6"/>'
++'<text'+T+' font-weight="700" font-size="12" x="100" y="132">'+esc(n)+'</text></g></svg>'}
 $('pdf').onclick=async()=>{
 const b=$('pdf'),st={set textContent(t){msg(t)}};b.disabled=true;b.textContent='Generando…';st.textContent='';
 ch.classList.add('t');ch.style.transform='none';ch.style.animation='none';
