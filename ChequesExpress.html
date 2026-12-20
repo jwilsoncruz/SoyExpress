@@ -59,7 +59,8 @@ small{display:block;font:700 1.25cqw system-ui,Arial;letter-spacing:.3cqw;color:
 .qr{width:11cqw;height:11cqw;background:#fff8dc;padding:.7cqw;border:.2cqw solid #b8860b;border-radius:.8cqw;flex:none}
 .qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
 .fecha{flex:1;font-family:system-ui,Arial}.fecha b{display:block;font-size:2cqw}.fecha i{font-size:1.4cqw;color:var(--ink)}
-.firma{width:22cqw;text-align:center;font:700 1.6cqw system-ui,Arial}.firma .line{border-top:.25cqw solid #3a2a00;margin-bottom:.4cqw}.firma span{display:block;font-weight:400;font-size:1.3cqw}
+.sgn{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:100%;width:auto;max-width:none;pointer-events:none;mix-blend-mode:multiply}
+.firma{position:relative;width:22cqw;text-align:center;font:700 1.6cqw system-ui,Arial}.firma .line{border-top:.25cqw solid #3a2a00;margin-bottom:.4cqw}.firma span{display:block;font-weight:400;font-size:1.3cqw}
 .sello{width:12cqw;height:12cqw;margin:-1cqw 0;transform:rotate(-14deg);opacity:.88;mix-blend-mode:multiply;flex:none}.sello svg{width:100%;height:100%;display:block}
 .hint{font-size:12px;color:#9fb2ff;margin-top:8px}
 .sbar{display:none}.sbar button{padding:7px 10px;font-size:13px}
@@ -82,11 +83,11 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 @media(prefers-reduced-motion:reduce){.cheque,.shine{animation:none}}
 @media print{@page{size:A4 landscape;margin:10mm}.sbar,#toast,#cf,.gan,.spks{display:none!important}html,body{background:#fff!important}header,.panel{display:none!important}.wrap{display:block;padding:0}.stage{padding:0;perspective:none}.cheque{max-width:none;width:100%;transform:none!important;animation:none!important;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1>🏆 Cheques de Premios · Express</h1><button class="g" id="presb">▶ Presentación</button><button class="g" id="solob">🖼 Solo cheque</button><button id="pdf">⬇ Descargar PDF</button><span class="v">v1.7.1</span></header>
+<header><h1>🏆 Cheques de Premios · Express</h1><button class="g" id="presb">▶ Presentación</button><button class="g" id="solob">🖼 Solo cheque</button><button id="pdf">⬇ Descargar PDF</button><button id="png">⬇ Imagen PNG</button><span class="v">v1.8.1</span></header>
 <div class="wrap">
 <div class="panel">
 <details open><summary>Guía de inicio rápido</summary>
-1) Llena los campos de abajo, el cheque cambia al instante.<br>2) Usa «+1 N°» para pasar al siguiente cheque.<br>3) Sube el logo oficial de Express con «Logo» (si no, se usa uno de muestra).<br>4) Escribe las carreras cumplidas. Sube la foto del ganador y usa Zoom, flechas y Centrar (o arrastra la foto) para encuadrarla.<br>5) Toca «Descargar PDF» (arriba): se guarda el cheque en A4 horizontal listo para imprimir. Si no se descarga, abre la página en tu hosting y usa Ctrl+P.<br>6) En «Diseño del cheque» elige un tema o cambia colores, degradado, marco e imagen de fondo.<br>7) Mueve el mouse sobre el cheque para verlo en 3D.<br>8) «Solo cheque» muestra una pantalla con solo el cheque (Esc para salir): ideal para proyectar o capturar.<br>9) Usa las pestañas 1, 2, 3 (y ＋) para tener varios cheques. «▶ Presentación» los muestra uno tras otro en pantalla completa, con los segundos que elijas.<br>10) En «Efectos de ganador» activas confeti, destellos, banner y sonido; «Probar efecto» los muestra al instante.<br>11) En pantalla completa los botones se ocultan solos: mueve el mouse o toca la pantalla para verlos. Teclas: ← → cambian de cheque, barra espaciadora pausa, Esc sale.</details>
+1) Llena los campos de abajo, el cheque cambia al instante.<br>2) Usa «+1 N°» para pasar al siguiente cheque.<br>3) Sube el logo oficial de Express con «Logo» (si no, se usa uno de muestra).<br>4) Escribe las carreras cumplidas. Sube la foto del ganador y usa Zoom, flechas y Centrar (o arrastra la foto) para encuadrarla.<br>5) Toca «Descargar PDF» (arriba): se guarda el cheque en A4 horizontal listo para imprimir. Si no se descarga, abre la página en tu hosting y usa Ctrl+P.<br>6) En «Diseño del cheque» elige un tema o cambia colores, degradado, marco e imagen de fondo.<br>7) Mueve el mouse sobre el cheque para verlo en 3D.<br>8) «Solo cheque» muestra una pantalla con solo el cheque (Esc para salir): ideal para proyectar o capturar.<br>9) Usa las pestañas 1, 2, 3 (y ＋) para tener varios cheques. «▶ Presentación» los muestra uno tras otro en pantalla completa, con los segundos que elijas.<br>10) En «Efectos de ganador» activas confeti, destellos, banner y sonido; «Probar efecto» los muestra al instante.<br>11) En pantalla completa los botones se ocultan solos: mueve el mouse o toca la pantalla para verlos. Teclas: ← → cambian de cheque, barra espaciadora pausa, Esc sale.<br>12) Firma digital: sube una imagen de tu firma y ajusta tamaño y altura; se guarda en este navegador.<br>13) «Imagen PNG» guarda el cheque como foto, ideal para WhatsApp o redes.</details>
 <div id="chs" style="margin-bottom:12px"><label>Cheques (elige uno para editarlo)</label><div id="tabs" class="tabs"></div><div class="r2" style="margin-top:8px"><button class="g" id="del">🗑 Eliminar este</button><input id="seg" type="number" min="2" max="60" value="8" title="Segundos por cheque"></div><div class="hint">＋ duplica el cheque actual. Campo de la derecha: segundos por cheque en la presentación. Se guarda en este navegador.</div></div>
 <details id="fxd" open><summary>✨ Efectos de ganador</summary>
 <label class="ck"><input id="fx1" type="checkbox" checked> Confeti</label>
@@ -120,6 +121,9 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 <label>Nota al pie</label><input id="nota" value="Válido por 30 días">
 <label>Texto del QR (enlace)</label><input id="qrurl" value="https://play.google.com/store/apps/details?id=com.express.usuario1">
 <div class="r2"><div><label>Firmante</label><input id="firmante" value="Wilson Cruz"></div><div><label>Cargo</label><input id="cargo" value="Express Trinidad"></div></div>
+<label>Firma digital (imagen; se quita el fondo blanco)</label><input id="sgf" type="file" accept="image/*">
+<div class="r2"><div><label>Tamaño de la firma</label><input id="sgz" type="range" min="30" max="200" value="100"></div><div><label>Subir / bajar</label><input id="sgy" type="range" min="-30" max="80" value="0"></div></div>
+<button class="g" id="sgq" style="width:100%;margin-top:6px">Quitar firma</button>
 <label>Sello: texto del arco superior</label><input id="sello" value="EXPRESS TRINIDAD"><label>Sello: palabra central</label><input id="sello2" value="PAGADO">
 <label>Logo oficial (imagen)</label><input id="lf" type="file" accept="image/*">
 <label>Foto del ganador (subir archivo)</label><input id="pf" type="file" accept="image/*">
@@ -135,9 +139,9 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 <div class="mid" id="mid"><div class="midl"><div class="reto"><span class="pill" data-b="puesto"></span><span data-b="reto"></span><span>·</span><span data-b="semana"></span><span class="car">CARRERAS CUMPLIDAS: <b data-b="carreras"></b></span></div>
 <div><small>PÁGUESE A LA ORDEN DE</small><div class="name" data-b="ganador"></div></div></div><div class="ph0"><div class="ph" id="ph"><span>FOTO DEL GANADOR</span><img id="pimg" alt="Foto del ganador" crossorigin="anonymous"></div></div></div>
 <div class="row2"><div class="letras"><small>LA SUMA DE</small><span id="lt"></span></div><div class="monto">Bs <span id="mt"></span></div></div>
-<div class="foot"><div class="qr" id="qr"></div><div class="fecha"><small>TRINIDAD, BENI</small><b id="fc"></b><i data-b="nota"></i></div><div class="firma"><div class="line"></div><b data-b="firmante"></b><span data-b="cargo"></span></div><div class="sello" id="selloBox"></div></div>
+<div class="foot"><div class="qr" id="qr"></div><div class="fecha"><small>TRINIDAD, BENI</small><b id="fc"></b><i data-b="nota"></i></div><div class="firma"><img class="sgn" id="sgn" alt="Firma"><div class="line"></div><b data-b="firmante"></b><span data-b="cargo"></span></div><div class="sello" id="selloBox"></div></div>
 </div></div></div></div>
-<div class="sbar"><button class="g" id="sx">✕ Salir</button><button class="g" id="sprev">◀</button><button class="g" id="sp2">⏯ Rotar</button><button class="g" id="snext">▶</button><span id="cnt" style="align-self:center;font-size:13px;color:#fff;background:#000a;padding:4px 8px;border-radius:8px"></span><button class="g" id="sb">Fondo claro/oscuro</button><button id="sp">⬇ PDF</button></div><canvas id="cf"></canvas><div class="gan" id="gan"></div><div id="toast"></div>
+<div class="sbar"><button class="g" id="sx">✕ Salir</button><button class="g" id="sprev">◀</button><button class="g" id="sp2">⏯ Rotar</button><button class="g" id="snext">▶</button><span id="cnt" style="align-self:center;font-size:13px;color:#fff;background:#000a;padding:4px 8px;border-radius:8px"></span><button class="g" id="sb">Fondo claro/oscuro</button><button id="sp">⬇ PDF</button><button id="spi">⬇ Imagen</button></div><canvas id="cf"></canvas><div class="gan" id="gan"></div><div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -250,6 +254,22 @@ $('selloBox').innerHTML='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/200
 +'<text'+T+' font-size="13" x="100" y="80" letter-spacing="3">\u2605\u2605\u2605</text>'
 +'<text'+T+' font-weight="900" font-size="'+fm+'" x="100" y="109">'+esc(m)+'</text><line x1="68" y1="116" x2="132" y2="116" stroke-width="1.6"/>'
 +'<text'+T+' font-weight="700" font-size="12" x="100" y="132">'+esc(n)+'</text></g></svg>'}
+const sgn=$('sgn');let SG=null;
+function sgApply(){if(SG){sgn.src=SG;sgn.style.display='block'}else{sgn.removeAttribute('src');sgn.style.display='none'}sgn.style.height=($('sgz').value/100*7)+'cqw';sgn.style.bottom='calc(100% + '+(($('sgy').value-8)/10)+'cqw)'}
+function sgSave(){try{if(SG)localStorage.setItem('chq1sg',JSON.stringify({s:SG,z:$('sgz').value,y:$('sgy').value}));else localStorage.removeItem('chq1sg')}catch(e){}}
+$('sgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),q=d.data;for(let i=0;i<q.length;i+=4){const m=Math.min(q[i],q[i+1],q[i+2]),a=m>200?0:Math.min(255,(255-m)*1.6);q[i+3]=Math.min(q[i+3],a)}x.putImageData(d,0,0);SG=c.toDataURL('image/png');sgApply();sgSave()};im.src=r.result};r.readAsDataURL(f)};
+$('sgz').oninput=$('sgy').oninput=()=>{sgApply();sgSave()};
+$('sgq').onclick=()=>{SG=null;sgApply();sgSave()};
+try{const s=JSON.parse(localStorage.getItem('chq1sg')||'null');if(s&&s.s){SG=s.s;$('sgz').value=s.z||100;$('sgy').value=s.y||0}}catch(e){}
+sgApply();
+async function grab(){ch.classList.add('t');ch.style.transform='none';ch.style.animation='none';try{await new Promise(r=>setTimeout(r,80));return await html2canvas(ch,{scale:3,backgroundColor:null,useCORS:true,logging:false,scrollX:0,scrollY:-window.scrollY,ignoreElements:el=>el.id==='pimg'&&!el.getAttribute('src'),onclone:d=>{const s=d.querySelector('.shine');if(s)s.style.display='none';const c=d.getElementById('ch');if(c)c.style.transformStyle='flat';const i=d.getElementById('pimg');if(i&&!i.getAttribute('src'))i.remove();const k=d.getElementById('spks');if(k)k.style.display='none'}})}finally{ch.classList.remove('t');ch.style.transform='';ch.style.animation=''}}
+$('png').onclick=async()=>{const b=$('png');b.disabled=true;b.textContent='Generando…';
+try{const cv=await grab(),bl=await new Promise(r=>cv.toBlob(r,'image/png')),fn='cheque-express-'+($('numero').value||'1')+'.png';let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
+if(dl){await dl.save({filename:fn,data:bl});msg('Imagen lista ('+fn+').')}
+else{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},5000);msg('Imagen descargada ('+fn+').')}
+}catch(e){msg((e&&e.code==='declined')?'Descarga cancelada.':'No se pudo generar la imagen ('+((e&&(e.message||e.code))||e)+').')}
+b.disabled=false;b.textContent='⬇ Imagen PNG'};
+$('spi').onclick=()=>$('png').click();
 $('pdf').onclick=async()=>{
 const b=$('pdf'),st={set textContent(t){msg(t)}};b.disabled=true;b.textContent='Generando…';st.textContent='';
 ch.classList.add('t');ch.style.transform='none';ch.style.animation='none';
@@ -258,9 +278,10 @@ await new Promise(r=>setTimeout(r,80));
 const cv=await html2canvas(ch,{scale:3,backgroundColor:null,useCORS:true,logging:false,scrollX:0,scrollY:-window.scrollY,ignoreElements:el=>el.id==='pimg'&&!el.getAttribute('src'),onclone:d=>{const s=d.querySelector('.shine');if(s)s.style.display='none';const c=d.getElementById('ch');if(c)c.style.transformStyle='flat';const i=d.getElementById('pimg');if(i&&!i.getAttribute('src'))i.remove();const k=d.getElementById('spks');if(k)k.style.display='none'}});
 const p=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
 const W=277,H=W/1.75;p.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',10,(210-H)/2,W,H);
-const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
-if(dl){await dl.save({filename:'cheque-express-'+($('numero').value||'1')+'.pdf',data:p.output('blob')});st.textContent='PDF listo. Imprímelo en A4 horizontal, escala 100%.'}
-else{st.textContent='Descarga no disponible aquí: abre la página en tu hosting y usa Ctrl+P.'}
+let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}
+const fn='cheque-express-'+($('numero').value||'1')+'.pdf',bl=p.output('blob');
+if(dl){await dl.save({filename:fn,data:bl});st.textContent='PDF listo. Imprímelo en A4 horizontal, escala 100%.'}
+else{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},5000);st.textContent='PDF descargado ('+fn+'). Imprímelo en A4 horizontal, escala 100%.'}
 }catch(e){st.textContent=(e&&e.code==='declined')?'Descarga cancelada.':'No se pudo generar el PDF ('+((e&&(e.message||e.code))||e)+'). Usa «Solo cheque» y captura la pantalla, o Ctrl+P en tu hosting.'}
 ch.classList.remove('t');ch.style.transform='';ch.style.animation='';b.disabled=false;b.textContent='⬇ Descargar PDF';
 };
