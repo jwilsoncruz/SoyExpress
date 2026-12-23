@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjetas Festivas Corporativas</title>
+<meta name="claude:search" content="Creador de tarjetas de felicitación corporativas para días festivos de Latinoamérica. Se elige la fecha, se agrega el logo, colores y mensaje, y se descarga la imagen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--p:#fff;--t:#172033;--l:#c9d0dd;--a:#3346b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121624;--p:#1c2236;--t:#eceff8;--l:#394261;--a:#8d9cff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121624;--p:#1c2236;--t:#eceff8;--l:#394261;--a:#8d9cff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px Montserrat,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+h1{font:700 26px "Playfair Display",serif;margin:0}small{opacity:.7}
+section,details{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px}
+details{grid-column:1/-1}summary{cursor:pointer;font-weight:700}
+label{display:block;margin:0 0 10px;font-weight:700;font-size:13px}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:6px;padding:8px;width:100%;margin-top:4px}
+input[type=color]{height:40px;padding:3px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{cursor:pointer}button.m{background:var(--a);color:var(--p);border:0;font-weight:700;padding:12px}
+.v{position:sticky;top:env(safe-area-inset-top,0px);text-align:center}
+canvas{max-width:100%;max-height:70vh;border-radius:6px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.v{position:static}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Tarjetas Festivas</h1><small>Versión 1.2.0</small></header>
+<details open><summary>Guía de inicio rápido</summary>
+<ol><li>Elige tu país y el día festivo.</li><li>Sube tu logo (PNG sin fondo se ve mejor) y escribe el nombre de tu empresa.</li><li>Ajusta colores, fondo, mensaje, destinatario y formato.</li><li>En «Ajustes premium» regula tamaño, posición y opacidad. Para mover con el dedo o el mouse, elige qué mover y arrastra sobre la tarjeta.</li><li>Pulsa «Enviar por WhatsApp» o «Descargar imagen».</li></ol></details>
+<section>
+<div class="g">
+<label>País<select id="pais"></select></label>
+<label>Día festivo<select id="fiesta"></select></label>
+<label>Empresa<input id="empresa" value="Tu Empresa"></label>
+<label>Para (opcional)<input id="para" placeholder="Estimado cliente"></label>
+</div>
+<label>Título<input id="titulo"></label>
+<label>Mensaje<textarea id="msg" rows="3"></textarea></label>
+<label>Fecha visible<input id="fecha"></label>
+<label>Firma<input id="firma" placeholder="Nombre y cargo"></label>
+<div class="g">
+<label>Formato<select id="formato"><option value="1080x1080">Cuadrado (redes)</option><option value="1080x1920">Estado / historia</option><option value="1240x1748">Vertical A6 (imprimir)</option></select></label>
+<label>Letra del título<select id="letra"><option>Playfair Display</option><option>Montserrat</option><option>Dancing Script</option></select></label>
+<label>Fondo 1<input type="color" id="c1"></label>
+<label>Fondo 2<input type="color" id="c2"></label>
+<label>Texto<input type="color" id="ct"></label>
+<label>Acento<input type="color" id="ca"></label>
+<label>Adorno<select id="adorno"><option value="auto">Según la fiesta</option><option value="no">Sin adornos</option><option value="puntos">Confeti</option></select></label>
+<label>Marco<select id="marco"><option value="si">Con marco</option><option value="doble">Marco doble elegante</option><option value="no">Sin marco</option></select></label>
+<label>Sombra en textos<select id="sombra"><option value="si">Sí</option><option value="no">No</option></select></label>
+</div>
+<label>Logo<input type="file" id="logo" accept="image/*"></label>
+<label>Foto de fondo (opcional)<input type="file" id="foto" accept="image/*"></label>
+<div class="g"><button id="qlogo">Quitar logo</button><button id="qfoto">Quitar foto</button></div>
+<details><summary>Ajustes premium</summary><div class="g" id="aj"></div><button id="reset">Restablecer ajustes</button></details>
+</section>
+<section class="v"><canvas id="c"></canvas><label>Al arrastrar sobre la tarjeta, mover<select id="mueve"><option value="">Nada</option><option value="l">Logo</option><option value="w">Logo de fondo</option><option value="f">Foto de fondo</option><option value="t">Textos</option></select></label><button class="m" id="wa">Enviar por WhatsApp</button><button id="bajar">Descargar imagen</button><label>Número (con código de país)<input id="num" inputmode="tel" placeholder="591..."></label><a id="abrir" href="https://wa.me/" target="_blank" rel="noopener" style="color:var(--a)">Abrir chat de WhatsApp</a><p id="estado" role="status"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const R=[["lz","Tamaño del logo",30,250,100],["lo","Opacidad del logo",0,100,100],["lx","Logo: horizontal",-50,50,0],["ly","Logo: vertical",-50,90,0],["wo","Logo de fondo: opacidad",0,100,0],["wz","Logo de fondo: tamaño",20,200,80],["wx","Logo de fondo: horizontal",-60,60,0],["wy","Logo de fondo: vertical",-60,60,0],["fo","Foto: visibilidad",0,100,30],["fz","Foto: zoom (parte visible)",100,300,100],["fx","Foto: horizontal",-100,100,0],["fy","Foto: vertical",-100,100,0],["ts","Tamaño de textos",60,140,100],["ty","Textos: vertical",-30,30,0]];
+$("aj").innerHTML=R.map(r=>`<label>${r[1]}<input type="range" id="${r[0]}" min="${r[2]}" max="${r[3]}" value="${r[4]}"></label>`).join("");
+const v=id=>$(id).value/100;
+// país: [fiestas patrias, madre, padre]
+const P={Bolivia:["6 de agosto","27 de mayo","19 de marzo"],Argentina:["9 de julio","3er domingo de octubre","3er domingo de junio"],Chile:["18 de septiembre","2º domingo de mayo","3er domingo de junio"],Colombia:["20 de julio","2º domingo de mayo","3er domingo de junio"],Ecuador:["10 de agosto","2º domingo de mayo","3er domingo de junio"],"México":["16 de septiembre","10 de mayo","3er domingo de junio"],Paraguay:["14 y 15 de mayo","15 de mayo","3er domingo de junio"],"Perú":["28 de julio","2º domingo de mayo","3er domingo de junio"]};
+// nombre, fecha, adorno, fondo1, fondo2, acento, título, mensaje
+const F=[
+["Navidad","25 de diciembre","🎄","#0b3d2e","#06241b","#e8c15a","¡Feliz Navidad!","Gracias por abrirnos las puertas este año. Que la paz y el cariño llenen su hogar en esta Navidad."],
+["Año Nuevo","1 de enero","🎆","#111b3d","#322063","#f4cf6a","¡Próspero Año Nuevo!","Gracias por caminar a nuestro lado. Que el nuevo año les regale salud, alegría y sueños cumplidos."],
+["Amor y Amistad","14 de febrero","❤","#8e1742","#d1496b","#ffd9e1","¡Feliz día del amor y la amistad!","Su confianza es el mejor regalo que recibimos. Los queremos y celebramos con ustedes."],
+["Día Internacional de la Mujer","8 de marzo","🌷","#4b2373","#8b4fa8","#ffd36e","Feliz Día de la Mujer","A nuestras queridas clientas: gracias por inspirarnos con su fuerza, su talento y su corazón."],
+["Día de la Mujer Boliviana","11 de octubre","🌺","#7a1f5c","#b8447d","#ffe08a","Feliz Día de la Mujer Boliviana","Con admiración y cariño, honramos su valentía y todo lo que dan a sus familias y a nuestra tierra."],
+["Día del Padre",2,"👔","#12344d","#236080","#f2b950","¡Feliz Día, papá!","A los papás que nos acompañan: gracias por su ejemplo y su esfuerzo. Que hoy reciban todo el cariño que dan."],
+["Día de la Madre",1,"🌸","#a63a5b","#d9798f","#fff0c2","¡Feliz Día, mamá!","A las mamás de nuestra familia de clientes: su amor ilumina cada hogar. Hoy las abrazamos con gratitud."],
+["Día del Niño","12 de abril","🎈","#1466a8","#2aa6b8","#ffe14d","¡Feliz Día del Niño!","Para los pequeños de su hogar, un abrazo lleno de juegos, risas y sueños. ¡Disfruten en familia!"],
+["Día del Trabajo","1 de mayo","🛠","#3b2f2f","#8a3b22","#ffc247","¡Feliz Día del Trabajo!","Admiramos el esfuerzo que ponen cada día. Gracias por elegirnos como parte de su camino."],
+["Día del Maestro","6 de junio","📚","#1f4a3a","#3d7a5c","#f7e3a1","¡Feliz Día del Maestro!","A quienes enseñan con el corazón: gracias por sembrar esperanza. Hoy los celebramos con cariño."],
+["Fiestas Patrias",0,"🎉","#8f1d21","#14603a","#f9d616","¡Felices Fiestas Patrias!","Celebramos juntos el orgullo por nuestra tierra. Gracias por permitirnos crecer con ustedes."],
+["Aniversario del Beni","18 de noviembre","🌿","#0f5132","#198754","#ffe58f","¡Feliz aniversario, Beni!","Somos parte de esta tierra generosa y de su gente. ¡Gracias por crecer con nosotros!"],
+["Día del Adulto Mayor","26 de agosto","🌻","#6b4a12","#a8761f","#fff1b8","Feliz Día del Adulto Mayor","Gracias por su sabiduría y su preferencia. Los recibimos siempre con respeto y mucho cariño."],
+["Cumpleaños","Hoy","🎂","#5b2a86","#c2417a","#ffe27a","¡Feliz cumpleaños!","Todo nuestro equipo celebra su vida. Que este nuevo año venga lleno de bendiciones y momentos felices."]];
+const campos=["empresa","para","titulo","msg","fecha","firma","formato","letra","c1","c2","ct","ca","adorno","marco","sombra","num",...R.map(r=>r[0])];
+let img={logo:null,foto:null},datos={};
+const guardar=()=>{campos.concat("pais","fiesta").forEach(k=>datos[k]=$(k).value);try{localStorage.setItem("tf",JSON.stringify(datos))}catch(e){$("estado").textContent="No se pudo guardar el logo o la foto en este navegador."}};
+Object.keys(P).forEach(n=>$("pais").add(new Option(n)));
+F.forEach((f,i)=>$("fiesta").add(new Option(f[0],i)));
+function elegir(){const f=F[$("fiesta").value],p=P[$("pais").value];
+$("fecha").value=typeof f[1]=="number"?p[f[1]]:f[1];$("c1").value=f[3];$("c2").value=f[4];$("ca").value=f[5];$("ct").value="#ffffff";$("titulo").value=f[6];$("msg").value=f[7]}
+function lineas(x,t,w){const r=[];let l="";t.split(/\s+/).forEach(p=>{const n=l?l+" "+p:p;if(x.measureText(n).width>w&&l){r.push(l);l=p}else l=n});r.push(l);return r}
+function dibujar(){
+const c=$("c"),x=c.getContext("2d"),[W,H]=$("formato").value.split("x").map(Number);c.width=W;c.height=H;
+const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,$("c1").value);g.addColorStop(1,$("c2").value);x.fillStyle=g;x.fillRect(0,0,W,H);
+if(img.foto){const i=img.foto,s=Math.max(W/i.width,H/i.height)*v("fz");x.drawImage(i,(W-i.width*s)/2+v("fx")*W,(H-i.height*s)/2+v("fy")*H,i.width*s,i.height*s);x.globalAlpha=1-v("fo");x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1}
+if(img.logo&&v("wo")){const i=img.logo,s=W*v("wz")/Math.max(i.width,i.height);x.globalAlpha=v("wo");x.drawImage(i,(W-i.width*s)/2+v("wx")*W,(H-i.height*s)/2+v("wy")*H,i.width*s,i.height*s);x.globalAlpha=1}
+x.textAlign="center";x.textBaseline="middle";
+const ad=$("adorno").value,ic=F[$("fiesta").value][2];
+if(ad!="no")for(let i=0;i<28;i++){const lado=i%2,px=lado?W-60-(i*37%90):60+(i*53%90),py=50+(i>>1)*(H-100)/13;x.globalAlpha=.55;x.fillStyle=$("ca").value;
+if(ad=="puntos"){x.beginPath();x.arc(px,py,8+i%4*4,0,7);x.fill()}else if(i%4<2){x.font=(34+i%3*14)+"px serif";x.fillText(ic,px,py)}x.globalAlpha=1}
+if($("marco").value!="no"){x.strokeStyle=$("ca").value;x.lineWidth=5;x.strokeRect(34,34,W-68,H-68);if($("marco").value=="doble"){x.lineWidth=2;x.strokeRect(50,50,W-100,H-100)}}
+const w=W*.72,bloques=[];
+const texto=(t,tam,fam,color,peso=400)=>{if(!t)return;tam*=v("ts");x.font=`${peso} ${tam}px "${fam}"`;const l=lineas(x,t,w);bloques.push({h:l.length*tam*1.25+28,f(y){x.font=`${peso} ${tam}px "${fam}"`;x.fillStyle=color;l.forEach((s,i)=>x.fillText(s,W/2,y+tam*.62+i*tam*1.25,w))}})};
+const t=$("ct").value,a=$("ca").value;
+if(img.logo){const i=img.logo,s=Math.min(360/i.width,190/i.height);bloques.push({logo:1,h:i.height*s+36,f:y=>{const z=s*v("lz");x.globalAlpha=v("lo");x.drawImage(i,(W-i.width*z)/2+v("lx")*W,y+(i.height*(s-z))/2+v("ly")*H,i.width*z,i.height*z);x.globalAlpha=1}})}
+texto($("empresa").value,34,"Montserrat",a,700);
+bloques.push({h:150,f:y=>{x.font="100px serif";x.fillStyle=a;x.fillText(ic,W/2,y+65)}});
+texto($("para").value,36,"Montserrat",t);
+texto($("titulo").value,88,$("letra").value,a,700);
+texto($("msg").value,38,"Montserrat",t);
+texto($("fecha").value,28,"Montserrat",a,700);
+texto($("firma").value,30,"Montserrat",t);
+const total=bloques.reduce((s,b)=>s+b.h,0),k=Math.min(1,(H-110)/total);
+x.save();x.translate(W/2,(H-total*k)/2);x.scale(k,k);x.translate(-W/2,0);let y=0;if($("sombra").value=="si"){x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=10;x.shadowOffsetY=3}bloques.forEach(b=>{b.f(y+(b.logo?0:v("ty")*H));y+=b.h});x.restore();$("abrir").href="https://wa.me/"+$("num").value.replace(/\D/g,"")}
+function cargar(src,k){const i=new Image();i.onload=()=>{img[k]=i;dibujar()};i.src=src}
+["logo","foto"].forEach(k=>{$(k).onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,(k=="logo"?500:1400)/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);datos[k]=c.toDataURL(k=="logo"?"image/png":"image/jpeg",.85);URL.revokeObjectURL(u);cargar(datos[k],k);guardar()};i.onerror=()=>$("estado").textContent="No se pudo leer la imagen. Usa PNG o JPG.";i.src=u};
+$("q"+k).onclick=()=>{img[k]=null;delete datos[k];$(k).value="";guardar();dibujar()}});
+try{datos=JSON.parse(localStorage.getItem("tf"))||{}}catch(e){}
+if(datos.v!="1.2.0"){delete datos.msg;datos.v="1.2.0"}
+if(datos.pais)$("pais").value=datos.pais;if(datos.fiesta)$("fiesta").value=datos.fiesta;elegir();
+campos.forEach(k=>{if(datos[k]!=null)$(k).value=datos[k]});
+["logo","foto"].forEach(k=>datos[k]&&cargar(datos[k],k));
+document.querySelector("main").addEventListener("input",e=>{if(e.target.type=="file")return;if(e.target.id=="fiesta"||e.target.id=="pais")elegir();guardar();dibujar()});
+let descargas=null,publicado=!!window.claude?.use;
+if(publicado)window.claude.use("downloads").then(d=>descargas=d);
+const nombre=()=>"tarjeta-"+F[$("fiesta").value][0].replace(/ /g,"-")+".png";
+$("reset").onclick=()=>{R.forEach(r=>$(r[0]).value=r[4]);guardar();dibujar()};
+let ini=null;const C=$("c");
+$("mueve").onchange=()=>C.style.touchAction=$("mueve").value?"none":"auto";
+C.onpointerdown=e=>{const m=$("mueve").value;if(!m)return;C.setPointerCapture(e.pointerId);ini={m,x:e.clientX,y:e.clientY,a:+($(m+"x")?.value||0),b:+$(m+"y").value}};
+C.onpointermove=e=>{if(!ini)return;const r=C.getBoundingClientRect();if($(ini.m+"x"))$(ini.m+"x").value=ini.a+(e.clientX-ini.x)/r.width*100;$(ini.m+"y").value=ini.b+(e.clientY-ini.y)/r.height*100;dibujar()};
+C.onpointerup=C.onpointercancel=()=>{if(ini){ini=null;guardar()}};
+$("wa").onclick=()=>C.toBlob(async b=>{const f=new File([b],nombre(),{type:"image/png"});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=="AbortError")return}$("estado").textContent="Aquí no se puede enviar directo: descarga la imagen y adjúntala en el chat de WhatsApp."});
+$("bajar").onclick=()=>C.toBlob(async b=>{const n=nombre();
+try{if(descargas)await descargas.save({filename:n,data:b});else if(!publicado){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click()}else{$("estado").textContent="La descarga no está disponible en esta vista.";return}$("estado").textContent="Tarjeta lista."}catch(e){$("estado").textContent="No se descargó. Vuelve a intentarlo."}});
+dibujar();document.fonts&&Promise.all(['700 40px "Playfair Display"','700 40px "Dancing Script"','400 40px Montserrat','700 40px Montserrat'].map(f=>document.fonts.load(f))).then(dibujar);
+</script>
+</body>
+</html>
