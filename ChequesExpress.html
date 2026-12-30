@@ -91,7 +91,7 @@ body.solo .sbar{display:flex;position:fixed;top:calc(8px + env(safe-area-inset-t
 @media(prefers-reduced-motion:reduce){.cheque,.shine{animation:none}}
 @media print{@page{size:A4 landscape;margin:10mm}.sbar,#toast,#cf,.gan,.spks{display:none!important}html,body{background:#fff!important}header,.panel{display:none!important}.wrap{display:block;padding:0}.stage{padding:0;perspective:none}.cheque{max-width:none;width:100%;transform:none!important;animation:none!important;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1>🏆 Cheques de Premios · Express</h1><button class="g" id="presb">▶ Presentación</button><button class="g" id="solob">🖼 Solo cheque</button><button id="pdf">⬇ Descargar PDF</button><button id="png">⬇ Imagen PNG</button><button id="vid">🎬 Video del ganador</button><button id="gif">🎞 GIF del ganador</button><button id="pdfall">⬇ PDF de todos</button><span class="v">v1.14.0</span></header>
+<header><h1>🏆 Cheques de Premios · Express</h1><button class="g" id="presb">▶ Presentación</button><button class="g" id="solob">🖼 Solo cheque</button><button id="pdf">⬇ Descargar PDF</button><button id="png">⬇ Imagen PNG</button><button id="vid">🎬 Video del ganador</button><button id="gif">🎞 GIF del ganador</button><button id="pdfall">⬇ PDF de todos</button><span class="v">v1.14.1</span></header>
 <div class="wrap">
 <div class="panel">
 <details open><summary>Guía de inicio rápido</summary>
@@ -328,7 +328,7 @@ const q=['.name','.monto','.ph0','.firma'].map(x=>ch.querySelector(x)),full=awai
 let base;q.forEach(e=>e.style.visibility='hidden');
 try{base=await grab('#ffffff')}finally{q.forEach(e=>e.style.visibility='')}
 ch.style.animation='none';ch.style.transform='none';
-const c=ch.getBoundingClientRect(),R=q.map(e=>{const r=e.getBoundingClientRect();return r.width?{x:(r.left-c.left)/c.width,y:(r.top-c.top)/c.height,w:r.width/c.width,h:r.height/c.height}:null});
+const c=ch.getBoundingClientRect(),R=q.map(e=>{let r=e.getBoundingClientRect();if(e.classList.contains('firma')){const i=sgn.getBoundingClientRect();if(i.width){const l=Math.min(r.left,i.left),t=Math.min(r.top,i.top);r={left:l,top:t,width:Math.max(r.right,i.right)-l,height:Math.max(r.bottom,i.bottom)-t}}}return r.width?{x:(r.left-c.left)/c.width,y:(r.top-c.top)/c.height,w:r.width/c.width,h:r.height/c.height}:null});
 ch.style.animation='';ch.style.transform='';
 return{full,base,R}}
 function pintor(S,W){
